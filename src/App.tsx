@@ -574,36 +574,6 @@ export function App() {
           </div>
         )}
 
-        {/* Error banner */}
-        {errorMsg && (
-          <div
-            role="alert"
-            className="flex items-start justify-between gap-3 rounded-xl border border-hanko/40 bg-hanko-soft px-4 py-3 text-sm text-hanko-dark"
-          >
-            <div className="flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <p>{errorMsg}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setErrorMsg(null)}
-              className="cursor-pointer text-xs font-semibold underline"
-            >
-              Đóng
-            </button>
-          </div>
-        )}
-
-        {/* Toast live region */}
-        <div aria-live="polite" className="min-h-0">
-          {toastMsg && (
-            <div className="flex items-center gap-2 rounded-xl border border-matcha/30 bg-matcha-soft px-4 py-2.5 text-sm font-medium text-matcha">
-              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{toastMsg}</span>
-            </div>
-          )}
-        </div>
-
         {/* BYOK API Key bar */}
         <ApiKeyBar
           apiKey={userApiKey}
@@ -664,6 +634,38 @@ export function App() {
       <footer className="border-t border-line bg-paper/70 py-4 text-center text-xs text-ink-muted">
         Chạy hoàn toàn trên trình duyệt (Vite + React + Tailwind CSS) · API Key chỉ lưu cục bộ trên thiết bị của bạn, không gửi lên GitHub
       </footer>
+
+      {/* Floating notifications (fixed position -> 0px layout shift, never pushes buttons down) */}
+      <div
+        className="pointer-events-none fixed bottom-4 left-4 right-4 z-50 flex flex-col gap-2 sm:left-auto sm:right-5 sm:w-full sm:max-w-md"
+        aria-live="polite"
+      >
+        {errorMsg && (
+          <div
+            role="alert"
+            className="pointer-events-auto flex items-start justify-between gap-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 shadow-lg"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+              <p>{errorMsg}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setErrorMsg(null)}
+              className="shrink-0 cursor-pointer text-xs font-semibold text-red-700 underline hover:text-red-900"
+            >
+              Đóng
+            </button>
+          </div>
+        )}
+
+        {toastMsg && (
+          <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-matcha/30 bg-paper px-4 py-2.5 text-sm font-medium text-matcha shadow-lg ring-1 ring-matcha/15">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{toastMsg}</span>
+          </div>
+        )}
+      </div>
 
       <ExportBasketDialog
         open={basketOpen}

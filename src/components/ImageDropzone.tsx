@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Camera, ClipboardPaste, ImagePlus, Loader2, Sparkles, Trash2, Upload } from 'lucide-react';
+import { AlertCircle, Camera, ClipboardPaste, ImagePlus, Loader2, Sparkles, Trash2, Upload } from 'lucide-react';
 import type { PreparedImage } from '../utils/image';
 
 interface ImageDropzoneProps {
@@ -26,10 +26,26 @@ export function ImageDropzone({
   apiConfigured,
 }: ImageDropzoneProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const [cancelledPick, setCancelledPick] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
   const sourceInputId = useId();
   const fileInputId = useId();
   const cameraInputId = useId();
+
+  useEffect(() => {
+    const fileEl = fileInputRef.current;
+    const camEl = cameraInputRef.current;
+    const handleCancel = () => {
+      if (!image) setCancelledPick(true);
+    };
+    fileEl?.addEventListener('cancel', handleCancel);
+    camEl?.addEventListener('cancel', handleCancel);
+    return () => {
+      fileEl?.removeEventListener('cancel', handleCancel);
+      camEl?.removeEventListener('cancel', handleCancel);
+    };
+  }, [image]);
 
   // Bắt sự kiện Ctrl+V dán ảnh từ clipboard trên toàn trang
   useEffect(() => {
@@ -135,19 +151,26 @@ export function ImageDropzone({
           className="sr-only"
           onChange={(e) => {
             const file = e.target.files?.[0];
-            if (file) onFileSelected(file);
+            if (file) {
+              setCancelledPick(false);
+              onFileSelected(file);
+            }
             e.target.value = '';
           }}
         />
         <input
           id={cameraInputId}
+          ref={cameraInputRef}
           type="file"
           accept="image/*"
           capture="environment"
           className="sr-only"
           onChange={(e) => {
             const file = e.target.files?.[0];
-            if (file) onFileSelected(file);
+            if (file) {
+              setCancelledPick(false);
+              onFileSelected(file);
+            }
             e.target.value = '';
           }}
         />
@@ -267,6 +290,25 @@ export function ImageDropzone({
           </div>
         )}
       </div>
+
+      {/* Dedicated red status box for "No file chosen" placed below dropzone so buttons never shift */}
+      {!image && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`mt-3 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium transition-colors ${
+            cancelledPick
+              ? 'border-red-400 bg-red-100 text-red-800'
+              : 'border-red-200 bg-red-50 text-red-700'
+          }`}
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+          <span>
+            Chưa có ảnh nào được chọn (No file chosen)
+            {cancelledPick ? ' — bạn vừa hủy thao tác chọn/chụp ảnh.' : '.'}
+          </span>
+        </div>
+      )}
     </section>
   );
 }
