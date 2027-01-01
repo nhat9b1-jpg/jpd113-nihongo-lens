@@ -6,7 +6,7 @@ import {
   normalizeKanjiMeaningSeparator,
 } from './furigana';
 
-const MODEL_NAME = 'gemini-2.5-flash';
+const MODEL_NAME = 'gemini-4-hydrogen';
 
 const RESPONSE_SCHEMA: Schema = {
   type: Type.OBJECT,
@@ -260,7 +260,7 @@ export async function analyzeJapaneseImage(
       );
     }
     if (message.includes('401') || message.includes('403') || message.toLowerCase().includes('api key')) {
-      throw new Error('API Key không hợp lệ hoặc không có quyền truy cập model gemini-2.5-flash.');
+      throw new Error('API Key không hợp lệ hoặc không có quyền truy cập model gemini-4-hydrogen.');
     }
     throw new Error(`Lỗi khi gọi Gemini API: ${message}`);
   }
