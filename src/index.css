@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+
+  --color-washi: #faf8f4;
+  --color-paper: #ffffff;
+  --color-sand: #f2ede4;
+  --color-line: #e4ddd0;
+  --color-ink: #1f242b;
+  --color-ink-muted: #5a6270;
+  --color-hanko: #c84b31;
+  --color-hanko-dark: #a63a24;
+  --color-hanko-soft: #fdf0ec;
+  --color-matcha: #24665f;
+  --color-matcha-soft: #eaf4f2;
+  --color-indigo-jp: #2e4374;
+  --color-indigo-soft: #eef2fa;
+}
+
+:root {
+  color-scheme: light;
+  --brand-color: #c84b31;
+}
+
+html,
+body {
+  background-color: var(--color-washi);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  accent-color: var(--brand-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+/* Ruby furigana readability */
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.6em;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  line-height: 1.1;
+  user-select: none;
+}
+
+/* Accessible focus indicator */
+:where(a:any-link, button, input, textarea, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-hanko);
+  outline-offset: 2px;
+}
+
+/* Accessible visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Tab indicator using border so Forced Colors Mode keeps it visible */
+.anki-tab {
+  position: relative;
+}
+
+.anki-tab[aria-selected="true"] {
+  color: var(--color-hanko);
+}
+
+.anki-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2.5px solid var(--color-hanko);
+}
+
+/* Responsive Anki table using container queries */
+.anki-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(680px, 78vh);
+  container-type: inline-size;
+}
+
+.anki-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.anki-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.anki-table tbody th.sticky-col {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 820px) {
+  .anki-table,
+  .anki-table thead,
+  .anki-table tbody,
+  .anki-table tr,
+  .anki-table th,
+  .anki-table td {
+    display: block;
+  }
+
+  .anki-table thead {
+    display: none;
+  }
+
+  .anki-table tbody tr {
+    margin-block-end: 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-paper);
+    overflow: hidden;
+  }
+
+  .anki-table tbody th.sticky-col {
+    position: static;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--color-line);
+    background: var(--color-sand);
+  }
+
+  .anki-table tbody td {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.5rem;
+    align-items: start;
+    border-block-end: 1px solid #f2ede4;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .anki-table tbody td:last-child {
+    border-block-end: 0;
+  }
+
+  .anki-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+    padding-top: 0.35rem;
+  }
+}
+
+/* Fallback styling for range inputs & checkboxes when accent-color is unavailable */
+@supports not (accent-color: #c84b31) {
+  input[type="range"].brand-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"].brand-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(
+      to right,
+      var(--brand-color) var(--progress, 50%),
+      #d6cfc2 var(--progress, 50%)
+    );
+    border-radius: 999px;
+  }
+
+  input[type="range"].brand-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--brand-color);
+    cursor: pointer;
+    margin-top: -5px;
+  }
+
+  input[type="range"].brand-slider::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    background: #d6cfc2;
+    border-radius: 999px;
+  }
+
+  input[type="range"].brand-slider::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border: none;
+    border-radius: 50%;
+    background: var(--brand-color);
+    cursor: pointer;
+  }
+
+  input[type="range"].brand-slider::-moz-range-progress {
+    background-color: var(--brand-color);
+    height: 6px;
+    border-radius: 999px;
+  }
+}
+
+/* Subtle dialog backdrop */
+dialog.basket-dialog::backdrop {
+  background: rgb(25 28 34 / 0.45);
+  backdrop-filter: blur(2px);
+}

@@ -1,0 +1,6 @@
+#separator:tab
+#html:true
+#notetype:JPD113 - No Romaji
+#columns:Type	Front	Reading	Meaning	Audio	Example	ExampleMeaning	Note
+Từ vựng	学生[がくせい]		Học sinh, sinh viên		私[わたし]は 学生[がくせい]です。	Tôi là sinh viên.	Bài 1 — Minna no Nihongo
+Kanji   日  音: ニチ・ジツ ｜ 訓: ひ・か	NHẬT — Ngày, Mặt trời		日本[にほん]・毎日[まいにち]	Nhật Bản • Mỗi ngày	4 nét — hình mặt trời
