@@ -57,8 +57,8 @@ rt {
   outline-offset: 2px;
 }
 
-/* Accessible visually hidden utility */
-.visually-hidden:where(:not(:focus-within, :active)) {
+/* Accessible visually hidden utility (always hidden; never pops back into layout on focus) */
+.visually-hidden {
   position: absolute !important;
   clip-path: inset(50%) !important;
   overflow: hidden !important;

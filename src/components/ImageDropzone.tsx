@@ -132,7 +132,7 @@ export function ImageDropzone({
           ref={fileInputRef}
           type="file"
           accept="image/png,image/jpeg,image/webp,image/gif"
-          className="visually-hidden"
+          className="sr-only"
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) onFileSelected(file);
@@ -144,7 +144,7 @@ export function ImageDropzone({
           type="file"
           accept="image/*"
           capture="environment"
-          className="visually-hidden"
+          className="sr-only"
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) onFileSelected(file);

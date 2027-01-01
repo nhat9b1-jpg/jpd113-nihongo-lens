@@ -172,7 +172,7 @@ export function HistoryDialog({
             id={importId}
             type="file"
             accept="application/json,.json"
-            className="visually-hidden"
+            className="sr-only"
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file) onImportBackup(file);
